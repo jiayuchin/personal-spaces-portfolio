@@ -1,5 +1,7 @@
 # 个人空间作品集 · My Little Spaces
 
+**▶ [在线 Demo / Live Demo](https://jiayuchin.github.io/personal-spaces-portfolio/)** — 点开就能直接体验四个空间，无需下载运行。
+
 四个为日常而设计的小空间：学英文、记旅行、读书观影、好好吃饭。
 每个空间都有自己的配色与性格——**漂亮，才会想每天打开。**
 
