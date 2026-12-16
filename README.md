@@ -73,20 +73,6 @@ python3 -m http.server 8000
 # 打开 http://localhost:8000
 ```
 
-## 部署到 GitHub Pages / Deploy
-
-1. 在 GitHub 新建仓库，把本文件夹全部文件推上去：
-   ```bash
-   git init
-   git add .
-   git commit -m "Add spaces portfolio demo"
-   git branch -M main
-   git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-   git push -u origin main
-   ```
-2. 打开仓库 **Settings → Pages**，Source 选择 **Deploy from a branch**，
-   Branch 选 `main`、目录选 `/ (root)`，保存。
-3. 等一两分钟，访问 `https://<你的用户名>.github.io/<仓库名>/` 即可。
 
 ## 技术说明 / Tech Notes
 
