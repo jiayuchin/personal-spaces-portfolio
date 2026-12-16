@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Learning · Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#3d4a5a;
+background-color:#eaf3fb;background-image:linear-gradient(rgba(140,157,173,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(140,157,173,.22) 1px,transparent 1px);background-size:26px 26px}
+.wrap{max-width:1020px;margin:0 auto;padding:18px 16px 56px;position:relative}
+.frame{border:2px solid rgba(255,255,255,.95);outline:1px solid rgba(140,157,173,.35);outline-offset:6px;border-radius:28px;padding:22px 18px 28px;background:rgba(244,239,231,.55);position:relative}
+.frame:before,.frame:after{content:"✦  ♡  ✦  ♡  ✦  ♡  ✦  ♡  ✦  ♡  ✦";position:absolute;left:50%;transform:translateX(-50%);color:#fff;text-shadow:0 1px 3px rgba(140,157,173,.6);letter-spacing:8px;font-size:13px;white-space:nowrap}
+.frame:before{top:-11px}.frame:after{bottom:-11px}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+a.back{color:#5b7a99;text-decoration:none;background:#fff;padding:8px 14px;border-radius:999px;font-size:14px;box-shadow:0 4px 14px rgba(91,122,153,.15)}
+.badge{background:#ffeef4;color:#c25a7a;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700}
+h1{font-family:"Dancing Script","Caveat","Segoe Script",cursive;font-size:clamp(44px,8vw,72px);margin:18px 0 2px;text-align:center;color:#4a6b8a;line-height:1}
+.sub{text-align:center;color:#7a8a9a;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:#fffdf8;border-radius:22px;padding:20px;box-shadow:0 10px 28px rgba(91,122,153,.14);border:1px solid #fff;position:relative;overflow:hidden}
+.card:before{content:"✦";position:absolute;right:16px;top:12px;color:#bcd6ee}
+.card h2{margin:0 0 6px;font-size:19px;color:#4a6b8a}.card h2 span{font-family:"Caveat",cursive;font-size:24px;color:#e08aa8;margin-right:6px}
+.muted{color:#8593a3;font-size:13px;line-height:1.6}
+.bar{height:12px;background:#e8eff6;border-radius:999px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#9fc8ee,#f2b8cc);border-radius:999px}
+.task{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed #e6dccb;font-size:15px}.task:last-child{border:0}
+.done{color:#9aa7b5;text-decoration:line-through}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#eaf3fb;color:#5b7a99;font-size:12px;font-weight:700}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:12px}@media(max-width:560px){.words{grid-template-columns:1fr}}
+.word{font-size:14px;padding:7px 10px;background:#f7fbff;border-radius:12px}.word b{color:#35506e}.word small{color:#93a3b4}
+button{border:0;cursor:pointer;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:700;background:#8fb8dd;color:#fff}
+button:hover{filter:brightness(1.05)}button.ghost{background:#fff;color:#5b7a99;border:1.5px solid #cfe0ef}
+button.pink{background:#f0a8bf}button.mint{background:#8fd0b8}
+.flash{text-align:center;padding:18px 8px;background:linear-gradient(160deg,#f2f8ff,#fff6f8);border-radius:18px;border:1.5px dashed #cfe0ef}
+.flash .w{font-family:"Caveat",cursive;font-size:52px;color:#35506e;line-height:1}.flash .p{color:#93a3b4;margin:6px 0 14px}
+.meaning{min-height:52px;font-size:17px;line-height:1.6}.btns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+textarea{width:100%;border:1.5px solid #dbe7f2;border-radius:16px;padding:13px;font:inherit;resize:vertical;background:#fff}
+.feedback{margin-top:12px;background:#f4fbf7;border-radius:16px;padding:14px;line-height:1.7;display:none}
+.err{padding:13px 0;border-bottom:1px dashed #e6dccb;line-height:1.7;font-size:14px}.err:last-child{border:0}
+.wrong{color:#c25a7a}.right{color:#2f8a66;font-weight:700}
+.timeline{display:flex;align-items:flex-start;justify-content:space-between;margin:22px 4px 8px;position:relative}
+.timeline:before{content:"";position:absolute;left:6%;right:6%;top:16px;height:3px;background:repeating-linear-gradient(90deg,#bcd6ee 0 8px,transparent 8px 14px)}
+.node{text-align:center;width:18%;position:relative}.node i{display:block;width:34px;height:34px;line-height:34px;margin:0 auto;background:#fff;border:2px solid #9fc8ee;border-radius:50%;font-style:normal;font-weight:800;color:#5b7a99}
+.node small{display:block;color:#8593a3;margin-top:6px;line-height:1.4}
+.article{padding:14px;background:#f7fbff;border-radius:16px;margin-top:12px;line-height:1.6}
+footer{text-align:center;color:#93a3b4;font-size:13px;margin-top:22px;line-height:1.7}
+</style></head><body><div class="wrap"><div class="frame">
+<div class="top"><a class="back" href="../index.html">← 返回作品集</a><span class="badge">Demo · 示例数据</span></div>
+<h1>English Learning ✦</h1><p class="sub">英文学习空间 · 每天一点点，慢慢变成工作语言 ♡（本页全部为虚构示例）</p>
+
+<div class="grid">
+<section class="card"><h2><span>Today</span>今日任务</h2><p class="muted">示例日期 · 星期三 · 已完成 3 / 5</p>
+<div class="bar"><i style="width:60%"></i></div>
+<div class="task"><span>☑</span><span class="done">背诵今日 32 个单词（纸笔）</span></div>
+<div class="task"><span>☑</span><span class="done">扇贝阅读 2 篇 · 标记生词</span></div>
+<div class="task"><span>☑</span><span class="done">BBC 6 Minute English 精听 1 篇</span></div>
+<div class="task"><span>☐</span><span>教材章节：阅读技巧练习 1 节</span></div>
+<div class="task"><span>☐</span><span>睡前复习错题本 + 闪卡一轮</span></div></section>
+
+<section class="card"><h2><span>Reading</span>扇贝阅读选篇</h2><p class="muted">按等级优先级自动选篇：高阶（雅思/托福/专四）&gt; 中高阶（六级/考研）</p>
+<div class="article"><b>Why Small Habits Change Big Goals</b><br><span class="pill">高阶 · 雅思</span> <span class="pill">约 820 词</span><p class="muted">示例文章：关于习惯养成的说明文，适合积累 cause / effect 类表达。</p></div>
+<div class="article"><b>The Quiet Return of Night Trains</b><br><span class="pill">中高阶 · 六级</span> <span class="pill">约 640 词</span><p class="muted">示例文章：夜间列车重新受欢迎的原因与环保视角。</p></div></section>
+</div>
+
+<section class="card" style="margin-top:16px"><h2><span>32 Words</span>今日 32 词</h2><p class="muted">示例词表 · 下午纸笔背诵，晚上闪卡复习。生词来自阅读标记，未背完自动顺延到明天。</p><div class="words" id="words"></div></section>
+
+<div class="grid" style="margin-top:16px">
+<section class="card"><h2><span>Flashcards</span>闪卡复习</h2><p class="muted" id="flashMeta"></p>
+<div class="flash"><div class="w" id="fw"></div><div class="p" id="fp"></div><div class="meaning" id="fm">先想一想意思，再选择：忘记 / 模糊 / 记得<br><small style="color:#93a3b4">选完才会显示释义哦</small></div>
+<div class="btns" id="rateBtns"><button class="pink" onclick="rate('forget')">忘记</button><button onclick="rate('fuzzy')">模糊</button><button class="mint" onclick="rate('know')">记得</button></div>
+<div class="btns"><button id="nextBtn" style="display:none" onclick="nextCard()">下一个 →</button><button class="ghost" onclick="resetFlash()">重新开始</button></div></div></section>
+
+<section class="card"><h2><span>Translate</span>中译英练习</h2><p class="muted">先从句子练表达，错误会自动记入错题本，睡前复习。</p>
+<p style="font-size:17px;line-height:1.7">「<span id="cn"></span>」</p>
+<textarea id="answer" rows="3" placeholder="在这里输入你的英文翻译…"></textarea>
+<div class="btns" style="justify-content:flex-start"><button onclick="grade()">批改 ✦</button><button class="ghost" onclick="nextSentence()">换一句</button></div>
+<div class="feedback" id="feedback"></div></section>
+</div>
+
+<div class="grid" style="margin-top:16px">
+<section class="card"><h2><span>Mistakes</span>错题本</h2><p class="muted">示例条目 · 聊天与练习中的错误都会记到这里</p>
+<div class="err"><span class="pill">时态</span><br><span class="wrong">✗ I have went to the library yesterday.</span><br><span class="right">✓ I went to the library yesterday.</span><br><span class="muted">讲解：yesterday 是明确过去时间，用一般过去时 went，不用现在完成时。</span></div>
+<div class="err"><span class="pill">冠词</span><br><span class="wrong">✗ She is a honest person.</span><br><span class="right">✓ She is an honest person.</span><br><span class="muted">讲解：honest 的 h 不发音，开头是元音音素，用 an。</span></div>
+<div class="err"><span class="pill">搭配</span><br><span class="wrong">✗ I am agree with you.</span><br><span class="right">✓ I agree with you.</span><br><span class="muted">讲解：agree 本身是动词，前面不加 be 动词。</span></div></section>
+
+<section class="card"><h2><span>Review</span>艾宾浩斯复习排期</h2><p class="muted">背完后第 1、2、6、14、30 天各复习一次，不同批次叠加；没复习完顺延。</p>
+<div class="timeline">
+<div class="node"><i>1</i><small>第 1 天<br>32 词</small></div><div class="node"><i>2</i><small>第 2 天<br>32 词</small></div><div class="node"><i>6</i><small>第 6 天<br>28 词</small></div><div class="node"><i>14</i><small>第 14 天<br>25 词</small></div><div class="node"><i>30</i><small>第 30 天<br>20 词</small></div></div>
+<div class="task"><span>✦</span><span>明天待复习：<b>64 词</b>（两批叠加，示例）</span></div>
+<div class="task"><span>✦</span><span>后天待复习：<b>32 词</b>（示例）</span></div>
+<div class="task"><span>✦</span><span>本周六待复习：<b>92 词</b>（三批叠加，示例）</span></div></section>
+</div>
+<footer>✦ Demo · 示例数据 — 本页所有单词、任务与文章均为虚构演示，不含任何真实个人数据 ✦</footer>
+</div></div>
+<script>
+const WORDS=[["abandon","/əˈbændən/","v. 放弃；抛弃"],["benefit","/ˈbenɪfɪt/","n./v. 好处；受益"],["candidate","/ˈkændɪdət/","n. 候选人"],["decline","/dɪˈklaɪn/","v. 下降；拒绝"],["efficient","/ɪˈfɪʃnt/","adj. 高效的"],["frequent","/ˈfriːkwənt/","adj. 频繁的"],["generate","/ˈdʒenəreɪt/","v. 产生；生成"],["habit","/ˈhæbɪt/","n. 习惯"],["identify","/aɪˈdentɪfaɪ/","v. 识别；确认"],["journey","/ˈdʒɜːni/","n. 旅程"],["knowledge","/ˈnɒlɪdʒ/","n. 知识"],["lecture","/ˈlektʃə(r)/","n. 讲座；课程"],["maintain","/meɪnˈteɪn/","v. 维持；保养"],["necessary","/ˈnesəsəri/","adj. 必要的"],["observe","/əbˈzɜːv/","v. 观察；注意到"],["potential","/pəˈtenʃl/","adj./n. 潜在的；潜力"],["quality","/ˈkwɒləti/","n. 质量；品质"],["require","/rɪˈkwaɪə(r)/","v. 需要；要求"],["significant","/sɪɡˈnɪfɪkənt/","adj. 重要的；显著的"],["traditional","/trəˈdɪʃənl/","adj. 传统的"],["unique","/juˈniːk/","adj. 独特的"],["various","/ˈveəriəs/","adj. 各种各样的"],["wonder","/ˈwʌndə(r)/","v. 想知道；惊叹"],["achieve","/əˈtʃiːv/","v. 实现；达到"],["balance","/ˈbæləns/","n./v. 平衡"],["challenge","/ˈtʃælɪndʒ/","n./v. 挑战"],["develop","/dɪˈveləp/","v. 发展；养成"],["environment","/ɪnˈvaɪrənmənt/","n. 环境"],["focus","/ˈfəʊkəs/","v./n. 专注；焦点"],["grateful","/ˈɡreɪtfl/","adj. 感激的"],["healthy","/ˈhelθi/","adj. 健康的"],["improve","/ɪmˈpruːv/","v. 改善；提高"]];
+document.getElementById('words').innerHTML=WORDS.map((w,i)=>`<div class="word">${i+1}. <b>${w[0]}</b> <small>${w[1]}</small><br>${w[2]}</div>`).join('');
+// Flashcards: rate first, then reveal; fuzzy/forget loop until all known
+let queue=[],idx=0,round=1,again=[],stats={know:0,fuzzy:0,forget:0};
+function resetFlash(){queue=WORDS.slice(0,8);idx=0;round=1;again=[];stats={know:0,fuzzy:0,forget:0};showCard()}
+function showCard(){const c=queue[idx];document.getElementById('fw').textContent=c[0];document.getElementById('fp').textContent=c[1];
+document.getElementById('fm').innerHTML='先想一想意思，再选择：忘记 / 模糊 / 记得<br><small style="color:#93a3b4">选完才会显示释义哦</small>';
+document.getElementById('rateBtns').style.display='flex';document.getElementById('nextBtn').style.display='none';
+document.getElementById('flashMeta').textContent=`第 ${round} 轮 · 本轮 ${idx+1} / ${queue.length} · 演示取前 8 词（正式版为当日全部待复习词）`}
+function rate(r){stats[r]++;if(r!=='know')again.push(queue[idx]);
+document.getElementById('fm').innerHTML=`<b>${queue[idx][2]}</b><br><small style="color:#93a3b4">${r==='know'?'记得 ✓ 这一词本轮通过':(r==='fuzzy'?'模糊 — 本轮结束后会再考一次':'忘记 — 本轮结束后会再考一次')}</small>`;
+document.getElementById('rateBtns').style.display='none';document.getElementById('nextBtn').style.display='inline-block'}
+function nextCard(){idx++;if(idx<queue.length)return showCard();
+if(again.length){queue=again;again=[];idx=0;round++;alert(`第 ${round-1} 轮结束，还有 ${queue.length} 个模糊/忘记的词，再考一轮 ✦`);return showCard()}
+document.getElementById('fw').textContent='Well done!';document.getElementById('fp').textContent='✦ ✦ ✦';
+document.getElementById('fm').innerHTML=`全部记得啦 🎉<br><small>小结：共 ${round} 轮 · 记得 ${stats.know} 次 · 模糊 ${stats.fuzzy} 次 · 忘记 ${stats.forget} 次（示例统计）</small>`;
+document.getElementById('rateBtns').style.display='none';document.getElementById('nextBtn').style.display='none';
+document.getElementById('flashMeta').textContent='本轮复习完成'}
+resetFlash();
+// Translation practice
+const SENT=[{cn:'养成每天阅读的习惯，能慢慢提高你的词汇量。',ref:'Developing a daily reading habit can gradually improve your vocabulary.',tip:'注意 develop a habit（养成习惯）与 gradually（逐渐地）的搭配。'},
+{cn:'这座城市以它安静的街道和友善的人们而闻名。',ref:'This city is known for its quiet streets and friendly people.',tip:'be known for = 以……而闻名。'},
+{cn:'我昨天太累了，所以很早就睡了。',ref:'I was so tired yesterday that I went to bed early.',tip:'so … that … 表示「太……以至于……」。'}];
+let si=0;function showS(){document.getElementById('cn').textContent=SENT[si].cn;document.getElementById('answer').value='';document.getElementById('feedback').style.display='none'}
+function grade(){const v=document.getElementById('answer').value.trim();const f=document.getElementById('feedback');f.style.display='block';
+if(!v){f.innerHTML='先写一句你的翻译再批改哦 ✦';return}
+f.innerHTML=`<b>示例反馈：</b>表达方向对啦，注意时态与固定搭配（正式版会逐处标出错误并记入错题本）。<br><b>参考译文：</b>${SENT[si].ref}<br><span class="muted">${SENT[si].tip}</span>`}
+function nextSentence(){si=(si+1)%SENT.length;showS()}showS();
+</script></body></html>

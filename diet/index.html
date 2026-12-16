@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日常饮食记录 · Demo</title>
+<style>
+  :root{
+    --mint:#D4EDE1; --mint-deep:#7fc7a8; --mint-ink:#2f6b55;
+    --lav:#CABFE1; --lav-deep:#9a86c4; --lav-ink:#5b4a86;
+    --cream:#fffdf7; --ink:#3d3a4a; --muted:#8a8699; --line:#e9e2f2;
+    --pink:#f6cdd8; --shadow:0 10px 30px rgba(122,110,160,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    color:var(--ink); line-height:1.6; min-height:100vh;
+    background:
+      radial-gradient(circle at 8% 6%, rgba(212,237,225,.95) 0 130px, transparent 131px),
+      radial-gradient(circle at 94% 12%, rgba(202,191,225,.8) 0 150px, transparent 151px),
+      radial-gradient(circle at 88% 88%, rgba(246,205,216,.55) 0 120px, transparent 121px),
+      linear-gradient(160deg,#f3fbf6 0%,#f7f3ff 55%,#fdf6f8 100%);
+    padding:20px 16px 48px;
+  }
+  .wrap{max-width:1040px;margin:0 auto}
+  /* top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+  .back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--lav-ink);
+    background:rgba(255,255,255,.82);border:1.5px solid var(--lav);border-radius:999px;
+    padding:7px 16px;font-size:14px;font-weight:600;transition:.2s}
+  .back:hover{background:var(--lav);color:#fff;transform:translateX(-2px)}
+  .demo-badge{background:var(--lav-ink);color:#fff;border-radius:999px;padding:7px 16px;
+    font-size:13px;font-weight:700;letter-spacing:.06em;box-shadow:var(--shadow)}
+  /* hero */
+  .hero{text-align:center;padding:18px 12px 26px;position:relative}
+  .hero .en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--lav-deep);
+    font-size:clamp(15px,3vw,19px);letter-spacing:.14em}
+  .hero h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:.04em;margin:6px 0 8px}
+  .hero h1 .hl-mint{background:linear-gradient(transparent 62%,var(--mint) 62%);padding:0 4px;border-radius:4px}
+  .hero h1 .hl-lav{background:linear-gradient(transparent 62%,var(--lav) 62%);padding:0 4px;border-radius:4px}
+  .hero p{color:var(--muted);font-size:15px}
+  .stars{color:var(--lav-deep);letter-spacing:.6em;font-size:14px;margin-top:12px}
+  /* layout */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{background:rgba(255,253,247,.94);border:1.5px solid #fff;border-radius:26px;
+    box-shadow:var(--shadow);padding:24px 22px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0 0 auto;height:7px;
+    background:repeating-linear-gradient(90deg,var(--mint) 0 26px,var(--lav) 26px 52px,var(--pink) 52px 78px)}
+  .card.wide{grid-column:1/-1}
+  .card h2{font-size:19px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+  .card h2 .dot{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;
+    font-size:13px;color:#fff;flex:none}
+  .dot.m{background:var(--mint-deep)} .dot.l{background:var(--lav-deep)}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+  /* ring */
+  .ring-flex{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
+  .ring-box{position:relative;width:210px;height:210px;flex:none}
+  .ring-box svg{transform:rotate(-90deg)}
+  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .ring-center .num{font-size:40px;font-weight:800;line-height:1.1;color:var(--mint-ink)}
+  .ring-center .unit{font-size:13px;color:var(--muted)}
+  .ring-center .left{margin-top:6px;background:var(--mint);color:var(--mint-ink);
+    border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+  .ring-stats{display:flex;flex-direction:column;gap:12px;min-width:150px}
+  .stat{background:#f6fbf8;border:1.5px dashed var(--mint-deep);border-radius:16px;padding:10px 16px}
+  .stat.lav{background:#f8f5ff;border-color:var(--lav-deep)}
+  .stat .k{font-size:12px;color:var(--muted);letter-spacing:.08em}
+  .stat .v{font-size:22px;font-weight:800}
+  .stat .v small{font-size:13px;color:var(--muted);font-weight:600}
+  .bar{height:12px;background:#efeaf7;border-radius:999px;overflow:hidden;margin-top:18px}
+  .bar i{display:block;height:100%;width:70%;border-radius:999px;
+    background:linear-gradient(90deg,var(--mint-deep),var(--lav-deep))}
+  .bar-note{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+  /* meals */
+  .meals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .meal{border-radius:20px;padding:18px 16px;border:1.5px solid var(--line);background:#fff}
+  .meal:nth-child(1){background:linear-gradient(170deg,#eefaf3,#fff 70%)}
+  .meal:nth-child(2){background:linear-gradient(170deg,#f3efff,#fff 70%)}
+  .meal:nth-child(3){background:linear-gradient(170deg,#fdf0f4,#fff 70%)}
+  .meal .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;
+    padding:2px 12px;border-radius:999px;background:var(--mint);color:var(--mint-ink)}
+  .meal:nth-child(2) .tag{background:var(--lav);color:var(--lav-ink)}
+  .meal:nth-child(3) .tag{background:var(--pink);color:#8a4a5e}
+  .meal h3{font-size:16px;margin:10px 0 2px;line-height:1.45}
+  .meal .kcal{font-size:26px;font-weight:800;margin:6px 0 10px}
+  .meal .kcal small{font-size:13px;color:var(--muted);font-weight:600}
+  .macros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .macros span{font-size:12px;background:rgba(255,255,255,.85);border:1px solid var(--line);
+    border-radius:999px;padding:2px 10px;color:var(--ink)}
+  .macros b{color:var(--lav-ink)}
+  .tip{font-size:13px;color:#6d6880;background:rgba(255,255,255,.75);
+    border-left:4px solid var(--mint-deep);border-radius:0 12px 12px 0;padding:8px 12px}
+  .meal:nth-child(2) .tip{border-color:var(--lav-deep)}
+  .meal:nth-child(3) .tip{border-color:#e2a3b8}
+  .tip b{color:var(--ink)}
+  /* water */
+  .cups{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:6px 0 4px}
+  .cup{width:52px;height:64px;border:none;cursor:pointer;background:transparent;padding:0;
+    transition:transform .15s;-webkit-tap-highlight-color:transparent}
+  .cup:hover{transform:translateY(-4px) scale(1.05)}
+  .cup:active{transform:scale(.94)}
+  .cup svg{width:100%;height:100%;display:block}
+  .cup .glass{fill:#fff;stroke:var(--lav-deep);stroke-width:2.5}
+  .cup .water{fill:transparent;transition:fill .25s}
+  .cup.filled .water{fill:#a8d8c8}
+  .cup.filled .glass{stroke:var(--mint-deep)}
+  .water-count{text-align:center;font-size:16px;margin-top:12px}
+  .water-count b{font-size:28px;color:var(--mint-ink)}
+  .water-btns{display:flex;gap:10px;justify-content:center;margin-top:10px}
+  .water-btns button{border:1.5px solid var(--lav);background:#fff;color:var(--lav-ink);
+    border-radius:999px;padding:6px 20px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit}
+  .water-btns button:hover{background:var(--lav);color:#fff}
+  .water-msg{text-align:center;color:var(--muted);font-size:13px;margin-top:10px;min-height:20px}
+  /* weight */
+  .weight-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .weight-now{font-size:34px;font-weight:800;color:var(--lav-ink)}
+  .weight-now small{font-size:14px;color:var(--muted)}
+  .weight-delta{background:var(--mint);color:var(--mint-ink);border-radius:999px;
+    padding:2px 12px;font-size:13px;font-weight:700}
+  .chart{width:100%;height:auto;display:block;margin-top:8px}
+  /* exercise */
+  .ex-list{display:flex;flex-direction:column;gap:12px}
+  .ex{display:flex;align-items:center;gap:14px;background:#f8f5ff;border:1.5px solid var(--line);
+    border-radius:18px;padding:13px 16px}
+  .ex .ico{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:var(--lav);color:var(--lav-ink)}
+  .ex:nth-child(2) .ico{background:var(--mint);color:var(--mint-ink)}
+  .ex:nth-child(3) .ico{background:var(--pink);color:#8a4a5e}
+  .ex .ico svg{width:24px;height:24px}
+  .ex .info{flex:1;min-width:0}
+  .ex .name{font-weight:800;font-size:15px}
+  .ex .meta{font-size:13px;color:var(--muted)}
+  .ex .burn{text-align:right;flex:none}
+  .ex .burn b{font-size:19px;color:var(--lav-ink)}
+  .ex .burn span{display:block;font-size:11px;color:var(--muted)}
+  /* calendar */
+  .cal-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .cal-month{font-family:Georgia,serif;font-style:italic;color:var(--lav-deep);font-size:17px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:16px;height:16px;border-radius:6px;display:inline-block;border:1px solid rgba(0,0,0,.05)}
+  .sw.m{background:var(--mint)} .sw.l{background:var(--lav)}
+  .sw.b{background:linear-gradient(135deg,var(--mint) 50%,var(--lav) 50%)}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:16px}
+  .cal .dow{text-align:center;font-size:12px;color:var(--muted);font-weight:700;padding:2px 0}
+  .cal .day{aspect-ratio:1/1;border-radius:14px;display:grid;place-items:center;
+    font-size:14px;font-weight:600;background:#faf8fd;color:#b9b3c9;position:relative}
+  .cal .day.diet{background:var(--mint);color:var(--mint-ink)}
+  .cal .day.sport{background:var(--lav);color:var(--lav-ink)}
+  .cal .day.both{background:linear-gradient(135deg,var(--mint) 50%,var(--lav) 50%);color:#3d4a5a}
+  .cal .day.today{outline:2.5px solid var(--lav-deep);outline-offset:2px}
+  .cal .day.empty{background:transparent}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px;line-height:2}
+  footer .en{font-family:Georgia,serif;font-style:italic;color:var(--lav-deep)}
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr}
+    .meals{grid-template-columns:1fr}
+    .card{padding:20px 16px;border-radius:22px}
+    .cup{width:44px;height:54px}
+    .cal{gap:5px}.cal .day{border-radius:10px;font-size:13px}
+    .ring-stats{flex-direction:row;width:100%}
+    .stat{flex:1}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="back" href="../index.html">← 返回作品集</a>
+    <span class="demo-badge">Demo · 示例数据</span>
+  </div>
+
+  <header class="hero">
+    <div class="en">eat well, live softly</div>
+    <h1><span class="hl-mint">日常饮食</span><span class="hl-lav">记录</span></h1>
+    <p>把每一餐、每一杯水、每一次运动，都记进这本薄荷薰衣草手账里。</p>
+    <div class="stars">✦ ✦ ✦</div>
+  </header>
+
+  <main class="grid">
+
+    <!-- 1. 热量圆环 -->
+    <section class="card">
+      <h2><span class="dot m">◐</span>今日热量</h2>
+      <p class="sub">示例日 · 已记录三餐（虚构数字）</p>
+      <div class="ring-flex">
+        <div class="ring-box" role="img" aria-label="今日摄入 1120 千卡，目标 1600 千卡，还可摄入 480 千卡">
+          <svg width="210" height="210" viewBox="0 0 210 210">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7fc7a8"/>
+                <stop offset="100%" stop-color="#9a86c4"/>
+              </linearGradient>
+            </defs>
+            <circle cx="105" cy="105" r="84" fill="none" stroke="#efeaf7" stroke-width="18"/>
+            <circle cx="105" cy="105" r="84" fill="none" stroke="url(#ringGrad)" stroke-width="18"
+              stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="158.3"/>
+          </svg>
+          <div class="ring-center">
+            <div class="num">1120</div>
+            <div class="unit">已摄入 kcal</div>
+            <div class="left">还可吃 480 kcal</div>
+          </div>
+        </div>
+        <div class="ring-stats">
+          <div class="stat"><div class="k">每日目标</div><div class="v">1600 <small>kcal</small></div></div>
+          <div class="stat lav"><div class="k">运动消耗</div><div class="v">−310 <small>kcal</small></div></div>
+          <div class="stat"><div class="k">完成进度</div><div class="v">70<small>%</small></div></div>
+        </div>
+      </div>
+      <div class="bar"><i></i></div>
+      <div class="bar-note"><span>0</span><span>摄入 1120 / 目标 1600 kcal</span><span>1600</span></div>
+    </section>
+
+    <!-- 3. 饮水打卡 -->
+    <section class="card">
+      <h2><span class="dot l">♡</span>饮水打卡</h2>
+      <p class="sub">点一点杯子增减杯数 · 目标 8 杯（可交互试玩）</p>
+      <div class="cups" id="cups" role="group" aria-label="饮水杯数"></div>
+      <p class="water-count">今天喝了 <b id="waterNum">5</b> / 8 杯</p>
+      <div class="water-btns">
+        <button type="button" id="waterMinus">− 少一杯</button>
+        <button type="button" id="waterPlus">＋ 喝一杯</button>
+      </div>
+      <p class="water-msg" id="waterMsg">已经过半啦，再慢慢喝三杯就好。</p>
+    </section>
+
+    <!-- 2. 餐食记录 -->
+    <section class="card wide">
+      <h2><span class="dot m">✿</span>今日餐食</h2>
+      <p class="sub">示例餐食与营养估算 · 每餐附一条小小的改善建议</p>
+      <div class="meals">
+        <article class="meal">
+          <span class="tag">早餐</span>
+          <h3>燕麦牛奶碗 + 水煮蛋 + 蓝莓</h3>
+          <div class="kcal">320 <small>kcal</small></div>
+          <div class="macros">
+            <span>蛋白质 <b>16g</b></span><span>碳水 <b>38g</b></span><span>脂肪 <b>11g</b></span>
+          </div>
+          <p class="tip"><b>小建议：</b>蛋白和纤维都够了，明天可以把牛奶换成无糖酸奶，饱腹感更久。</p>
+        </article>
+        <article class="meal">
+          <span class="tag">午餐</span>
+          <h3>糙米饭 + 香煎鸡胸 + 西兰花</h3>
+          <div class="kcal">520 <small>kcal</small></div>
+          <div class="macros">
+            <span>蛋白质 <b>42g</b></span><span>碳水 <b>52g</b></span><span>脂肪 <b>14g</b></span>
+          </div>
+          <p class="tip"><b>小建议：</b>搭配很均衡；煎鸡胸时少放一点油，还能再省约 40 kcal。</p>
+        </article>
+        <article class="meal">
+          <span class="tag">晚餐</span>
+          <h3>番茄豆腐汤 + 凉拌黄瓜 + 半个玉米</h3>
+          <div class="kcal">280 <small>kcal</small></div>
+          <div class="macros">
+            <span>蛋白质 <b>18g</b></span><span>碳水 <b>30g</b></span><span>脂肪 <b>9g</b></span>
+          </div>
+          <p class="tip"><b>小建议：</b>晚餐清淡很好；如果睡前饿，可以加一小杯温牛奶。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. 体重曲线 -->
+    <section class="card">
+      <h2><span class="dot l">∿</span>体重曲线</h2>
+      <p class="sub">近 8 周示例记录 · 单位 kg（虚构数字）</p>
+      <div class="weight-head">
+        <span class="weight-now">57.4 <small>kg</small></span>
+        <span class="weight-delta">↓ 较 8 周前 −1.8 kg</span>
+      </div>
+      <svg class="chart" viewBox="0 0 460 210" role="img" aria-label="体重从 59.2 公斤缓慢下降到 57.4 公斤的折线图">
+        <defs>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#CABFE1" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#D4EDE1" stop-opacity=".15"/>
+          </linearGradient>
+        </defs>
+        <!-- grid -->
+        <g stroke="#e9e2f2" stroke-width="1">
+          <line x1="42" y1="30" x2="440" y2="30"/><line x1="42" y1="80" x2="440" y2="80"/>
+          <line x1="42" y1="130" x2="440" y2="130"/><line x1="42" y1="180" x2="440" y2="180"/>
+        </g>
+        <g font-size="11" fill="#8a8699" text-anchor="end">
+          <text x="36" y="34">60</text><text x="36" y="84">59</text>
+          <text x="36" y="134">58</text><text x="36" y="184">57</text>
+        </g>
+        <!-- area + line: 59.2 59.0 58.7 58.8 58.3 58.0 57.7 57.4 -->
+        <path d="M60,70 L114,80 L168,95 L222,90 L276,115 L330,130 L384,145 L438,160 L438,180 L60,180 Z" fill="url(#areaGrad)"/>
+        <polyline points="60,70 114,80 168,95 222,90 276,115 330,130 384,145 438,160"
+          fill="none" stroke="#9a86c4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#fff" stroke="#7fc7a8" stroke-width="3">
+          <circle cx="60" cy="70" r="5"/><circle cx="114" cy="80" r="5"/><circle cx="168" cy="95" r="5"/>
+          <circle cx="222" cy="90" r="5"/><circle cx="276" cy="115" r="5"/><circle cx="330" cy="130" r="5"/>
+          <circle cx="384" cy="145" r="5"/>
+        </g>
+        <circle cx="438" cy="160" r="7" fill="#9a86c4" stroke="#fff" stroke-width="3"/>
+        <g font-size="11" fill="#8a8699" text-anchor="middle">
+          <text x="60" y="202">第1周</text><text x="168" y="202">第3周</text>
+          <text x="276" y="202">第5周</text><text x="384" y="202">第7周</text><text x="438" y="202">本周</text>
+        </g>
+        <text x="60" y="56" font-size="12" font-weight="700" fill="#5b4a86">59.2</text>
+        <text x="404" y="146" font-size="12" font-weight="700" fill="#5b4a86">57.4</text>
+      </svg>
+      <p class="sub" style="margin:6px 0 0">慢慢来，曲线有起伏很正常，看长期趋势就好。</p>
+    </section>
+
+    <!-- 5. 运动记录 -->
+    <section class="card">
+      <h2><span class="dot m">✦</span>运动记录</h2>
+      <p class="sub">本周示例运动 · 合计消耗约 310 kcal</p>
+      <div class="ex-list">
+        <div class="ex">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13" cy="4.5" r="2"/><path d="M11 9l-2.5 4L11 16l1 5M8.5 13L5 15M11 9l3 2 3 .5M11 16l-3.5 2L5 21"/></svg></span>
+          <div class="info"><div class="name">晨间慢跑</div><div class="meta">今天 07:30 · 3.2 km</div></div>
+          <div class="burn"><b>180</b><span>kcal · 25 分钟</span></div>
+        </div>
+        <div class="ex">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20c-4-3.5-7-6.6-7-10a7 7 0 0 1 14 0c0 3.4-3 6.5-7 10z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <div class="info"><div class="name">瑜伽拉伸</div><div class="meta">昨天 21:00 · 睡前放松</div></div>
+          <div class="burn"><b>70</b><span>kcal · 30 分钟</span></div>
+        </div>
+        <div class="ex">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l3.5-7H15l3 7M9.5 10L8 6H5.5M15 10l-1.5-4h2"/></svg></span>
+          <div class="info"><div class="name">骑行通勤</div><div class="meta">周一 18:20 · 沿河绿道</div></div>
+          <div class="burn"><b>60</b><span>kcal · 18 分钟</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 日历打卡 -->
+    <section class="card wide">
+      <div class="cal-head">
+        <div>
+          <h2><span class="dot l">▦</span>打卡日历</h2>
+          <p class="sub" style="margin-bottom:0">示例月份 · 坚持记录的日子会被轻轻涂上颜色</p>
+        </div>
+        <div class="cal-month">a gentle month ✿</div>
+      </div>
+      <div class="legend" style="margin-top:14px">
+        <span><i class="sw m"></i>薄荷 = 有饮食记录</span>
+        <span><i class="sw l"></i>薰衣草 = 有运动</span>
+        <span><i class="sw b"></i>双色 = 两者都有</span>
+      </div>
+      <div class="cal" id="calendar" aria-label="示例打卡月历"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="en">small bites, soft days</div>
+    本页为作品集 Demo，餐食、热量、体重与运动均为虚构示例数据。<br>
+    <a href="../index.html" style="color:var(--lav-ink);font-weight:700;text-decoration:none">← 返回作品集首页</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ---- 饮水打卡 ---- */
+  var GOAL = 8, count = 5;
+  var cupsEl = document.getElementById("cups");
+  var numEl = document.getElementById("waterNum");
+  var msgEl = document.getElementById("waterMsg");
+  var cupSVG =
+    '<svg viewBox="0 0 52 64" aria-hidden="true">' +
+      '<path class="glass" d="M8 6h36l-4 50a5 5 0 0 1-5 4H17a5 5 0 0 1-5-4L8 6z"/>' +
+      '<path class="water" d="M11.5 24h29l-2.6 32a4 4 0 0 1-4 3.4H18a4 4 0 0 1-4-3.4L11.5 24z"/>' +
+      '<path d="M14 15h24" stroke="#CABFE1" stroke-width="2.5" stroke-linecap="round"/>' +
+    '</svg>';
+  var cups = [];
+  for (var i = 0; i < GOAL; i++) {
+    (function(idx){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "cup";
+      b.innerHTML = cupSVG;
+      b.setAttribute("aria-label", "第 " + (idx + 1) + " 杯水");
+      b.addEventListener("click", function(){
+        /* 点已满的最后一杯 = 减一杯；点其他杯子 = 填到那一杯 */
+        count = (count === idx + 1) ? idx : idx + 1;
+        renderWater();
+      });
+      cupsEl.appendChild(b);
+      cups.push(b);
+    })(i);
+  }
+  function renderWater(){
+    cups.forEach(function(c, i){
+      c.classList.toggle("filled", i < count);
+      c.setAttribute("aria-pressed", i < count ? "true" : "false");
+    });
+    numEl.textContent = count;
+    msgEl.textContent =
+      count === 0 ? "先喝第一杯，慢慢开始。" :
+      count < 4  ? "很好的开始，继续小口喝。" :
+      count < 8  ? "已经过半啦，再慢慢喝 " + (GOAL - count) + " 杯就好。" :
+                   "8 杯达成，今天的水分满格啦 ✦";
+  }
+  document.getElementById("waterPlus").addEventListener("click", function(){
+    if (count < GOAL) { count++; renderWater(); }
+  });
+  document.getElementById("waterMinus").addEventListener("click", function(){
+    if (count > 0) { count--; renderWater(); }
+  });
+  renderWater();
+
+  /* ---- 打卡日历（虚构示例月份：31 天，1 号为周三） ---- */
+  var diet  = [1,2,3,4,6,7,8,10,11,12,14,15,16,17,19,20,21,22,24,25,26,28,29,30];
+  var sport = [2,4,7,9,11,14,16,18,21,23,25,28,30];
+  var TODAY = 26;
+  var cal = document.getElementById("calendar");
+  ["一","二","三","四","五","六","日"].forEach(function(d){
+    var el = document.createElement("div");
+    el.className = "dow"; el.textContent = "周" + d;
+    cal.appendChild(el);
+  });
+  for (var e = 0; e < 2; e++) {           /* 1 号前空两格（周三开始） */
+    var empty = document.createElement("div");
+    empty.className = "day empty";
+    cal.appendChild(empty);
+  }
+  for (var day = 1; day <= 31; day++) {
+    var cell = document.createElement("div");
+    var hasDiet = diet.indexOf(day) > -1;
+    var hasSport = sport.indexOf(day) > -1;
+    cell.className = "day" +
+      (hasDiet && hasSport ? " both" : hasDiet ? " diet" : hasSport ? " sport" : "") +
+      (day === TODAY ? " today" : "");
+    cell.textContent = day;
+    cell.title = "示例 " + day + " 日：" +
+      (hasDiet && hasSport ? "饮食 + 运动" : hasDiet ? "饮食记录" : hasSport ? "运动" : "未记录") +
+      (day === TODAY ? "（今天）" : "");
+    cal.appendChild(cell);
+  }
+})();
+</script>
+</body>
+</html>
